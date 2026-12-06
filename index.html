@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trạm Sạc: ý tưởng quán cà phê võng và cờ tướng</title>
+<meta name="description" content="Trạm Sạc là quán cà phê tại nhà mở buổi trưa và chiều, có võng nghỉ miễn phí và bàn cờ tướng.">
+<meta name="theme-color" content="#2e1d14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Trạm Sạc: ý tưởng quán cà phê võng và cờ tướng">
+<meta property="og:description" content="Một ly cà phê, một giấc ngủ trưa, một ván cờ vui.">
+<meta property="og:image" content="/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/images/tram-sac.jpg">
+<style>
+:root{
+  --bg:#f6efe2; --ink:#2b1b12; --soft:#65503f; --panel:#ebe1cf; --line:#d6c7ae; --card:#fffaf0;
+  --wood:#2e1d14; --wood-ink:#fbf6ec; --blue:#2442c9; --green:#2f6b4f; --sun:#e9b44c;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#1b120c;--ink:#f3e9d8;--soft:#c2b199;--panel:#2a1c13;--line:#4a3626;--card:#241811;--blue:#8fa2ff;--green:#74c49c;color-scheme:dark}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.7 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{line-height:1.15;margin:0 0 .6em;font-weight:800;letter-spacing:-.015em}
+h1{font-size:clamp(2rem,6.5vw,4rem)}
+h2{font-size:clamp(1.5rem,4vw,2.4rem)}
+h3{font-size:1.15rem;font-weight:600;letter-spacing:0}
+p{margin:0 0 1em;max-width:40rem}
+section{padding:clamp(3rem,8vw,6rem) 0}
+
+/* header */
+.top{position:fixed;inset:0 0 auto 0;z-index:20;padding-top:env(safe-area-inset-top,0px);transition:background .3s,box-shadow .3s}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:4rem}
+.top.solid{background:color-mix(in srgb,var(--wood) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.logo{display:flex;align-items:center;gap:.5rem;color:#fff;font-weight:800;text-decoration:none;font-size:1.1rem}
+.logo svg{width:1.5rem;height:1.5rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.3rem;border-radius:999px;background:var(--sun);color:#2b1b12;font-weight:800;text-decoration:none;font-size:.95rem;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(233,180,76,.35)}
+.btn:focus-visible,.cell:focus-visible,.logo:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.sm{padding:.5rem 1rem;font-size:.88rem}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,780px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--wood)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 22s ease-out both}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,18,10,.92) 8%,rgba(30,18,10,.55) 38%,rgba(30,18,10,0) 68%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:clamp(2rem,6vw,4rem);padding-top:12rem}
+.hero p{font-size:clamp(1.05rem,2.2vw,1.3rem);color:#f0e4cf;margin-bottom:1.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.2rem}
+.chip{padding:.4rem .95rem;border:2px solid var(--sun);border-radius:999px;color:var(--sun);font-weight:600;font-size:.92rem;background:rgba(30,18,10,.35)}
+.cap{font-size:.8rem;color:#d8c8ad;margin:1rem 0 0}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* two groups */
+.two{display:grid;gap:1.2rem;grid-template-columns:1fr;margin-top:1.6rem}
+@media(min-width:800px){.two{grid-template-columns:1fr 1fr;gap:1.6rem}}
+.who{padding:1.7rem;border-radius:1.4rem;background:var(--card);border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+.who:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(46,29,20,.14)}
+.who.young{border-top:6px solid var(--green)}
+.who.elder{border-top:6px solid var(--blue)}
+.who p{color:var(--soft);margin-bottom:.6em}
+.who ul{margin:0;padding-left:1.1rem}
+.who li{margin:.35rem 0}
+
+/* battery */
+.day{background:var(--panel)}
+.battery{display:flex;align-items:stretch;margin:1.8rem 0 1.2rem;max-width:44rem}
+.cells{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;flex:1;padding:.55rem;border:5px solid var(--ink);border-radius:1.4rem}
+.nub{width:1rem;margin:1.6rem 0;background:var(--ink);border-radius:0 .6rem .6rem 0}
+.cell{position:relative;overflow:hidden;border:0;border-radius:.8rem;padding:1.3rem 1.1rem;min-height:6.5rem;background:#3a2a20;color:#fff;font:600 1.1rem/1.3 "Be Vietnam Pro",system-ui,sans-serif;text-align:left;cursor:pointer;transition:opacity .3s,box-shadow .3s}
+.cell::before{content:"";position:absolute;inset:0;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform 1.3s cubic-bezier(.2,.8,.2,1)}
+.cell:nth-child(2)::before{transition-delay:.55s}
+.cell span{position:relative;display:block}
+.cell small{font-weight:400;opacity:.92;font-size:.9rem}
+.cell[data-i="0"]{--c:#2f6b4f}
+.cell[data-i="1"]{--c:#2442c9}
+.on .cell::before{transform:scaleX(1)}
+.cell[aria-pressed="false"]{opacity:.55}
+.cell[aria-pressed="true"]{box-shadow:0 0 0 3px var(--sun),0 10px 30px rgba(233,180,76,.3)}
+.bolt{position:absolute;right:1.4rem;top:50%;width:2rem;height:2rem;margin-top:-1rem;color:var(--sun);z-index:2;pointer-events:none;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.9)}}
+#txt{min-height:5.5rem;padding:1.1rem 1.3rem;border-left:6px solid var(--sun);background:var(--card);border-radius:.5rem;max-width:44rem;transition:opacity .25s}
+#txt.fade{opacity:0}
+.hint{font-size:.85rem;color:var(--soft);margin:.8rem 0 0}
+
+/* stations */
+.st3{display:grid;gap:1.2rem;grid-template-columns:1fr;margin-top:1.6rem}
+@media(min-width:800px){.st3{grid-template-columns:repeat(3,1fr)}}
+.st{padding:1.6rem;border-radius:1.4rem;background:var(--card);border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+.st:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(46,29,20,.14)}
+.st svg{width:2.6rem;height:2.6rem;margin-bottom:.8rem;color:var(--blue)}
+.st p{color:var(--soft);margin:0}
+
+/* why */
+.why{background:var(--wood);color:var(--wood-ink);padding-bottom:calc(clamp(3rem,8vw,6rem) + env(safe-area-inset-bottom,0px))}
+.why ul{list-style:none;padding:0;margin:1.4rem 0 0;display:grid;gap:.9rem;max-width:44rem}
+.why li{position:relative;padding-left:2.2rem}
+.why li::before{content:"";position:absolute;left:0;top:.5rem;width:1.1rem;height:.6rem;border-left:3px solid var(--sun);border-bottom:3px solid var(--sun);transform:rotate(-45deg)}
+.end{margin-top:3rem;padding-top:2rem;border-top:1px solid #5a4333}
+.end p{color:#e7d9c2}
+.btn.big{padding:1rem 1.8rem;font-size:1.05rem;animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 10px rgba(233,180,76,.18)}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .cell::before{transform:scaleX(1)}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#"><svg viewBox="0 0 24 24" fill="#e9b44c" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>Trạm Sạc</a>
+    <a class="btn sm" href="https://zalo.me/0935662344" target="_blank" rel="noopener">Nhắn Zalo góp ý</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <img src="/images/tram-sac.jpg" alt="Hình minh họa quán Trạm Sạc: biển gỗ, khu võng, quầy cà phê và bàn ghế xanh có bàn cờ tướng" fetchpriority="high">
+  <div class="wrap">
+    <div class="chips"><span class="chip">Một ly cà phê</span><span class="chip">Một giấc ngủ trưa</span><span class="chip">Một ván cờ vui</span></div>
+    <h1>Chỗ sạc pin cho người đi làm ngoài đường và người đã nghỉ hưu</h1>
+    <p>“Trạm Sạc” là quán cà phê tại nhà, mở buổi trưa và chiều, có võng nghỉ miễn phí và bàn cờ tướng.</p>
+    <p class="cap">Hình minh họa ý tưởng, quán chưa mở cửa.</p>
+  </div>
+</section>
+
+<section><div class="wrap">
+  <div class="rv">
+    <h2>Hai nhóm khách, hai buổi khác nhau</h2>
+    <p>Trưa nắng, người đi làm ngoài đường cần chỗ ngả lưng, mà quán võng ven đường thì sát lòng đường, nhiều nắng và bụi. Chiều đến, người lớn tuổi muốn một ván cờ nhưng ít nơi có sẵn bàn cờ và chỗ ngồi thoải mái.</p>
+  </div>
+  <div class="two">
+    <article class="who young rv">
+      <h3>Buổi trưa: người trẻ làm việc ngoài đường</h3>
+      <p>Tiếp thị, shipper và những ai chạy xe cả ngày.</p>
+      <ul><li>Chỗ mát để nằm nghỉ 30 đến 60 phút</li><li>Ly nước rẻ, không bị giục khi ngủ quên</li><li>Chỗ gửi xe an toàn, gần đường chính</li></ul>
+    </article>
+    <article class="who elder rv" style="--d:.12s">
+      <h3>Buổi chiều: người trung niên và người về hưu</h3>
+      <p>Giáo viên, cán bộ nghỉ hưu và những người rảnh buổi chiều.</p>
+      <ul><li>Bàn cờ có sẵn, không phải mang theo</li><li>Chỗ ngồi yên tĩnh, có bóng mát</li><li>Gặp được bạn cờ quen mỗi chiều</li></ul>
+    </article>
+  </div>
+</div></section>
+
+<section class="day"><div class="wrap">
+  <div class="rv">
+    <h2>Trưa và chiều ở Trạm Sạc</h2>
+    <p>Cùng một khoảng sân, mỗi buổi phục vụ một nhóm khách. Chạm vào từng ngăn pin để xem.</p>
+  </div>
+  <div class="battery rv" id="bat" role="group" aria-label="Hai buổi trong ngày ở Trạm Sạc">
+    <div class="cells">
+      <button class="cell" aria-pressed="true" data-i="0"><span>Trưa<br><small>Võng nghỉ</small></span></button>
+      <button class="cell" aria-pressed="false" data-i="1"><span>Chiều<br><small>Cờ tướng</small></span></button>
+    </div><div class="nub"></div>
+  </div>
+  <div id="txt" class="rv" aria-live="polite"></div>
+  <p class="hint">Giờ mở cửa cụ thể sẽ chốt theo thực tế khi mở quán.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="rv">Ba trạm trong một sân nhà</h2>
+  <div class="st3">
+    <article class="st rv">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg>
+      <h3>Trạm cà phê</h3><p>Một quầy gỗ nhỏ bán cà phê, trà và nước đá. Quầy là nơi tạo ra doanh thu, hai trạm còn lại là lý do khách ghé.</p>
+    </article>
+    <article class="st rv" style="--d:.1s">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v14M21 5v14M3 8c4 9 14 9 18 0"/></svg>
+      <h3>Trạm nghỉ</h3><p>Khu võng dưới mái che, nền sỏi cho mát. Võng miễn phí, khách chỉ cần gọi một ly nước.</p>
+    </article>
+    <article class="st rv" style="--d:.2s">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+      <h3>Trạm cờ</h3><p>Vài bàn ghế nhựa xanh, mỗi bàn có sẵn một bàn cờ tướng. Khách đến, ngồi xuống và tìm đối thủ.</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="why"><div class="wrap">
+  <h2 class="rv">Vì sao làm được</h2>
+  <ul class="rv">
+    <li>Dùng đất nhà, nên không phải trả tiền thuê mặt bằng.</li>
+    <li>Vốn nhẹ, làm từng bước: dựng mái che, võng và bàn ghế trước, thêm dần sau.</li>
+    <li>Chỉ mở trưa và chiều, hợp với thời gian sinh hoạt tại nhà của chủ quán.</li>
+    <li>Nhu cầu có thật quanh khu vực: khách trưa và khách chiều đã quen đi tìm những chỗ như vậy.</li>
+  </ul>
+  <div class="end rv">
+    <p>Trạm Sạc là ý tưởng đang được chuẩn bị. Nếu bạn có góp ý về khách hàng, giờ mở cửa hay món nước, mình rất muốn nghe.</p>
+    <a class="btn big" href="https://zalo.me/0935662344" target="_blank" rel="noopener">Nhắn Zalo góp ý</a>
+  </div>
+</div></section>
+</main>
+
+<script>
+(function(){
+  var top=document.getElementById("top");
+  function sc(){top.classList.toggle("solid",window.scrollY>40)}
+  sc();addEventListener("scroll",sc,{passive:true});
+
+  var els=document.querySelectorAll(".rv");
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");if(e.target.id==="bat")e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.18});
+    els.forEach(function(e){io.observe(e)});
+  }else{els.forEach(function(e){e.classList.add("in")});document.getElementById("bat").classList.add("on")}
+
+  var T=["Buổi trưa là giờ của người đi làm ngoài đường. Gọi một ly nước là có võng mát để ngả lưng, không ai giục.",
+         "Buổi chiều là giờ của người lớn tuổi. Bàn ghế xanh và bàn cờ tướng có sẵn, khách chỉ cần đến và tìm đối thủ."];
+  var cells=document.querySelectorAll(".cell"),txt=document.getElementById("txt");
+  function pick(i,anim){
+    cells.forEach(function(c,k){c.setAttribute("aria-pressed",k==i?"true":"false")});
+    if(!anim){txt.textContent=T[i];return}
+    txt.classList.add("fade");setTimeout(function(){txt.textContent=T[i];txt.classList.remove("fade")},220);
+  }
+  cells.forEach(function(c){c.addEventListener("click",function(){pick(+c.dataset.i,true)})});
+  pick(0,false);
+})();
+</script>
+</body>
+</html>
